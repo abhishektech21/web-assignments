@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List Application</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main container for the application -->
+    <div class="container">
+      <!-- Header section -->
+      <header>
+        <h1>My Daily Tasks</h1>
+        <p class="subtitle">Stay organized and productive</p>
+      </header>
+
+      <!-- Main content section -->
+      <main>
+        <!-- Input section to add new tasks -->
+        <div class="input-section">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="Add a new task..."
+            autocomplete="off"
+          />
+          <button id="addBtn" class="add-btn">Add Task</button>
+        </div>
+
+        <!-- Task list container -->
+        <section class="task-section">
+          <h2 class="task-count">Tasks: <span id="taskCount">0</span></h2>
+
+          <!-- Unordered list to display all tasks -->
+          <ul id="taskList" class="task-list">
+            <!-- Tasks will be dynamically inserted here by JavaScript -->
+          </ul>
+
+          <!-- Empty state message -->
+          <div id="emptyMessage" class="empty-message">
+            <p>No tasks yet! Add one to get started.</p>
+          </div>
+        </section>
+
+        <!-- Clear all completed tasks section -->
+        <div class="action-buttons">
+          <button id="clearBtn" class="clear-btn">Clear Completed</button>
+        </div>
+      </main>
+
+      <!-- Footer section -->
+      <footer>
+        <p>To-Do List Application | Assignment 2 - Web Technology</p>
+      </footer>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>

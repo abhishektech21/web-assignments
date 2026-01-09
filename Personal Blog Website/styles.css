@@ -1,0 +1,672 @@
+/* ========================================
+   Personal Blog Website - Custom Styles
+   Student Assignment 1 - Web Technology
+   ======================================== */
+
+/* Root Variables for consistent styling */
+:root {
+  --primary-color: #0d6efd;
+  --secondary-color: #6c757d;
+  --light-bg: #f8f9fa;
+  --dark-bg: #212529;
+  --border-radius: 12px;
+  --transition-speed: 0.3s;
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ========================================
+   NAVIGATION BAR STYLES
+   ======================================== */
+
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.brand-icon {
+  font-size: 1.5rem;
+  margin-right: 8px;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  transition: color var(--transition-speed) ease;
+}
+
+.navbar-brand:hover {
+  color: #80b0ff !important;
+}
+
+/* Navigation links hover effect */
+.navbar-nav .nav-link {
+  position: relative;
+  transition: color var(--transition-speed) ease;
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width var(--transition-speed) ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
+.hero-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Simple background animation */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 50px 50px;
+  animation: float 20s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(20px);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Fade-in animation for hero content */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title {
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero-subtitle {
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.hero-section .btn {
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+  transition: all var(--transition-speed) ease;
+}
+
+.hero-section .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   BLOG SECTION STYLES
+   ======================================== */
+
+.blogs-section {
+  background-color: white;
+}
+
+.section-title {
+  color: var(--dark-bg);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Underline animation for section titles */
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background-color: var(--primary-color);
+  border-radius: 2px;
+}
+
+/* Blog Card Styling and Hover Effects */
+.blog-card {
+  border: 1px solid #e0e0e0;
+  transition: all var(--transition-speed) ease;
+  height: 100%;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Hover effect: Scale and shadow */
+.blog-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Card image fade effect */
+.blog-card img {
+  transition: transform 0.5s ease, filter 0.3s ease;
+  object-fit: cover;
+  height: 250px;
+}
+
+.blog-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.9);
+}
+
+/* Card title styling */
+.blog-card .card-title {
+  color: var(--dark-bg);
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  transition: color var(--transition-speed) ease;
+}
+
+.blog-card:hover .card-title {
+  color: var(--primary-color);
+}
+
+/* Card description text */
+.blog-card .card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Read More Button Styling */
+.read-more-btn {
+  transition: all var(--transition-speed) ease;
+  font-weight: 600;
+  border-width: 2px;
+}
+
+.read-more-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: translateX(3px);
+}
+
+/* Card footer date styling */
+.card-footer {
+  border-top: 1px solid #e0e0e0;
+}
+
+/* ========================================
+   ABOUT SECTION STYLES
+   ======================================== */
+
+.about-section {
+  background-color: var(--light-bg);
+}
+
+.about-image img {
+  animation: fadeInLeft 0.8s ease-out;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform var(--transition-speed) ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Fade-in animation for left side */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* About content animation */
+.about-content {
+  animation: fadeInRight 0.8s ease-out;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.about-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* Skills badges styling */
+.skills-container {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  margin-top: 1.5rem;
+}
+
+.skill-badge {
+  display: inline-block;
+  background-color: #e7f0ff;
+  color: var(--primary-color);
+  padding: 0.5rem 1rem;
+  margin-right: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all var(--transition-speed) ease;
+}
+
+.skill-badge:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* ========================================
+   CONTACT SECTION STYLES
+   ======================================== */
+
+.contact-section {
+  background-color: white;
+}
+
+.contact-form {
+  background-color: var(--light-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--dark-bg);
+  margin-bottom: 0.5rem;
+}
+
+.form-control {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  transition: all var(--transition-speed) ease;
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+}
+
+/* Submit button styling */
+.submit-btn {
+  font-weight: 600;
+  padding: 0.75rem;
+  transition: all var(--transition-speed) ease;
+  background-color: var(--primary-color);
+  border: none;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(13, 110, 253, 0.3);
+  background-color: #0b5ed7;
+}
+
+/* Contact info cards */
+.contact-card {
+  transition: all var(--transition-speed) ease;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+}
+
+.contact-card:hover {
+  background-color: var(--light-bg);
+  transform: translateY(-5px);
+}
+
+.contact-icon {
+  font-size: 2.5rem;
+  transition: transform var(--transition-speed) ease;
+}
+
+.contact-card:hover .contact-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* ========================================
+   FOOTER STYLES
+   ======================================== */
+
+.footer {
+  background-color: var(--dark-bg);
+  border-top: 3px solid var(--primary-color);
+}
+
+.footer-link {
+  transition: all var(--transition-speed) ease;
+  position: relative;
+}
+
+.footer-link::before {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width var(--transition-speed) ease;
+}
+
+.footer-link:hover {
+  color: var(--primary-color) !important;
+}
+
+.footer-link:hover::before {
+  width: 100%;
+}
+
+.footer a {
+  transition: color var(--transition-speed) ease;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN - MEDIA QUERIES
+   ======================================== */
+
+/* Tablet Devices (768px to 1024px) */
+@media (max-width: 1024px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .blog-card {
+    margin-bottom: 1.5rem;
+  }
+
+  .skills-container {
+    margin-top: 1rem;
+  }
+}
+
+/* Small Devices/Mobile (576px to 768px) */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .navbar {
+    padding: 0.5rem 0;
+  }
+
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  /* Adjust blog card layout */
+  .blog-card {
+    margin-bottom: 1.5rem;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-8px) scale(1.01);
+  }
+
+  /* Stack about section */
+  .about-image {
+    margin-bottom: 2rem;
+  }
+
+  .about-image img {
+    max-width: 100%;
+  }
+
+  /* Adjust contact form */
+  .contact-form {
+    padding: 1.5rem;
+  }
+
+  .contact-info {
+    flex-direction: column;
+  }
+
+  /* Adjust footer layout */
+  .footer {
+    text-align: center;
+  }
+
+  .footer-links {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Extra Small Devices (up to 576px) */
+@media (max-width: 576px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-title::after {
+    width: 40px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-lg {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .brand-icon {
+    font-size: 1.2rem;
+    margin-right: 4px;
+  }
+
+  /* Blog card adjustments */
+  .blog-card {
+    margin-bottom: 1rem;
+  }
+
+  .blog-card img {
+    height: 200px;
+  }
+
+  .blog-card .card-body {
+    padding: 1rem;
+  }
+
+  .blog-card .card-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .blog-card .card-text {
+    font-size: 0.9rem;
+  }
+
+  /* Contact section adjustments */
+  .contact-form {
+    padding: 1rem;
+  }
+
+  .contact-info {
+    margin-top: 2rem;
+  }
+
+  .contact-card {
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+
+  .contact-icon {
+    font-size: 2rem;
+  }
+
+  /* Skills badges - wrap better */
+  .skill-badge {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  /* Footer adjustments */
+  .footer {
+    padding: 2rem 1rem;
+  }
+
+  hr {
+    margin: 1.5rem 0;
+  }
+}
+
+/* ========================================
+   UTILITY ANIMATIONS & EFFECTS
+   ======================================== */
+
+/* General fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+a,
+.form-control {
+  transition: all var(--transition-speed) ease;
+}
+
+/* Focus states for accessibility */
+button:focus,
+a:focus,
+.form-control:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Remove outline on mouse focus (keep for keyboard) */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+.form-control:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ========================================
+   SPECIAL EFFECTS
+   ======================================== */
+
+/* Smooth scroll behavior is already set globally */
+
+/* Loading and active states */
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Disabled button state */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .footer {
+    display: none;
+  }
+
+  .section-title::after {
+    display: none;
+  }
+
+  body {
+    background-color: white;
+  }
+}
